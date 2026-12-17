@@ -37,7 +37,11 @@ bash /lane/final/checks.sh /out/before /out/upgrade /out/after | grep -v ^PASS
 bash /lane/final/func.sh after /out/func-after | grep -v ^PASS
 step "error logs of the upgraded sites (from the baseline to now)"; bash /lane/final/wpm.sh collect upgraded $SITES
 step post; bash /lane/final/post.sh /out/post | grep -v ^PASS
-step "WordPress matrix 8.1-8.6 on 4.16.1"; bash /lane/final/wpm.sh batch 8.1 8.2 8.3 8.4 8.5 8.6 | grep -v ^PASS
+for v in 8.1 8.2 8.3 8.4 8.5 8.6; do step "WordPress matrix php $v on 4.16.1"; bash /lane/final/wpm.sh batch $v | grep -v ^PASS
+  bash /lane/final/wpm.sh delete m${v//./}c.test m${v//./}n.test; done
+step "PHP switch chain 8.1 -> 8.4 -> 8.6 -> 8.2 -> 8.5 -> 8.3 (cache and non-cache)"
+for c in 1 0; do bash /lane/final/wpm.sh create-sw sw$c.test 8.1 $c | grep -v ^PASS; done
+p=8.1; for v in 8.4 8.6 8.2 8.5 8.3; do for c in 1 0; do bash /lane/final/wpm.sh switch sw$c.test $p $v $c | grep -v ^PASS; done; p=$v; done
 cat /out/wpm-results.txt >> $RES
 echo "TOTAL PASS $(grep -c ^PASS $RES) FAIL $(grep -c ^FAIL $RES)"; df -h / | tail -1
 step done

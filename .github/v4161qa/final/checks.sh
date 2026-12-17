@@ -24,7 +24,7 @@ chk "$L: local redis ($LR) redis-server --version" "Redis server v=8\.12\.2 .*" 
 chk "$L: proxy /version.conf" 'add_header X-Powered-By "EasyEngine v4\.16\.1";' "$(cat $A/version-conf.txt)"
 chk "$L: X-Powered-By on $CACHE" "EasyEngine v4\.16\.1" "$(grep -i '^x-powered-by' $A/headers.txt | head -1 | cut -d' ' -f2- | tr -d '\r')"
 for i in $CHANGED; do chk "$L: DB options easyengine/$i" v4.16.1 "$(db "select value from options where key='easyengine/$i'")"; done
-chk "$L: DB options easyengine/php8.1 unchanged" v4.16.0 "$(db "select value from options where key='easyengine/php8.1'")"
+chk "$L: DB options easyengine/php8.1 unchanged (4.16.0 installs have no php8.1 row)" "$(grep '^easyengine/php8.1|' $B/options.txt | cut -d'|' -f2)" "$(db "select value from options where key='easyengine/php8.1'")"
 chk "$L: DB options version" 4.16.1 "$(db "select value from options where key='version'")"
 d=$(diff $B/migrations.txt $A/migrations.txt | tr '\n' ' '); chk "$L: migration rows unchanged" "" "$d"
 skip="^(version$(for i in $CHANGED; do printf '|easyengine/%s' $i; done))\|"

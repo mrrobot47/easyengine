@@ -6,7 +6,7 @@ read -r crc urc < $U/rc.txt
 chk "$L: cli info rc (failed)" '[1-9][0-9]*' "$crc"
 chk "$L: update rc (phar not replaced)" 1 "$urc"
 chk "$L: fault fired at upgrade-$W86-containers" 1 "$(grep -c 'fault fired' $FIRED 2>/dev/null)"
-chk "$L: the php8.6:v4.16.1 pull failed" '[1-9][0-9]*' "$(grep -ciE 'php8.6.*(error|fail|denied|refused|reset)|(error|fail).*php8.6' $U/ee.log.part)"
+chk "$L: the php8.6:v4.16.1 pull failed" '[1-9][0-9]*' "$(grep -ciE 'php8.6.*(error|fail|denied|refused|reset)|(error|fail).*php8.6|php Error Get \"https://registry' $U/ee.log.part)"
 for st in upgrade-services_global-redis_1-container upgrade-services_global-nginx-proxy_1-container upgrade-r-wplr.test-containers; do
   chk "$L: ee.log: $st had completed before the fault" '[1-9][0-9]*' "$(grep -c "Executed $st" $U/ee.log.part)"; done
 for st in upgrade-services_global-redis_1-container backup-global-docker-compose-file disable-r-wplr.test-containers disable-r-w86.test-containers update-disabled-r-dis.test-docker-compose; do
