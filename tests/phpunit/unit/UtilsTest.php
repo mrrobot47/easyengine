@@ -123,7 +123,7 @@ class UtilsTest extends TestCase {
 			$this->assertMatchesRegularExpression( '#^easyengine/[a-z0-9.-]+$#', $image );
 			$this->assertMatchesRegularExpression( '/^v\d+\.\d+\.\d+$/', $tag, $image );
 		}
-		foreach ( [ 'nginx-proxy', 'nginx', 'mariadb', 'redis', 'cron', 'postfix', 'php', 'php7.4', 'php8.4', 'php8.5' ] as $image ) {
+		foreach ( [ 'nginx-proxy', 'nginx', 'mariadb', 'redis', 'cron', 'postfix', 'php', 'php7.4', 'php8.4', 'php8.5', 'php8.6' ] as $image ) {
 			$this->assertArrayHasKey( "easyengine/$image", $versions );
 		}
 	}
